@@ -1,56 +1,679 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sruthi Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sruthi Divakarla — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1A1814;
+    --muted: #6B6860;
+    --subtle: #A8A49C;
+    --accent: #4A3AFF;
+    --accent-light: #EAE8FF;
+    --border: rgba(26,24,20,0.1);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(247,245,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-inner { max-width: 680px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--text);
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { background: var(--surface); transform: translateY(-1px); }
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 2.5rem;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--subtle);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--subtle);
+  }
+  .stat-row {
+    display: flex; gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item .num {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--text);
+    display: block;
+  }
+  .stat-item .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--subtle);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-period {
+    font-size: 12px;
+    color: var(--subtle);
+    padding-top: 3px;
+    letter-spacing: 0.02em;
+  }
+  .exp-content h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .exp-content .company {
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .exp-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+  }
+  .project-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .project-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    margin-top: auto;
+  }
+  .project-tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* SKILLS */
+  .skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .skill-block {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .skill-block .sk-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--subtle);
+    margin-bottom: 8px;
+  }
+  .skill-block .sk-items {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.9rem 1.2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .cert-item::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .cert-grade {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    background: var(--accent-light);
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  /* CONTACT */
+  .contact-block {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .contact-card {
+    flex: 1;
+    min-width: 280px;
+    background: var(--text);
+    color: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .contact-card h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .contact-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .contact-link:last-child { border-bottom: none; }
+  .contact-link:hover { color: #fff; }
+  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--subtle);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    .hero, section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    .exp-period { padding-top: 0; }
+    .stat-row { gap: 1.5rem; flex-wrap: wrap; }
+    .hero-scroll { display: none; }
+  }
+</style>
 </head>
 <body>
 
-<header>
-    <h1>Divakarla Sai Santosh Lakshmi Sruthi</h1>
-    <p>Cloud Computing | Full Stack Developer</p>
-</header>
+<nav>
+  <a class="nav-logo" href="#">Sruthi.</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
-<section>
-    <h2>About Me</h2>
-    <p>
-        Aspiring software developer and B.Tech Computer Science and Engineering (Cloud Computing) student
-who is curious, dedicated, and eager to learn. Has foundational knowledge in programming and web
-technologies, with strengths in problem-solving, teamwork, and adaptability. Seeking opportunities to
-gain practical experience and contribute to real-world projects.
-    </p>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner fade-in visible">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Sruthi<br><em>Divakarla</em></h1>
+    <p class="hero-desc">Full Stack Developer & Cloud Computing student at SRMIST. Building responsive, scalable applications with a focus on clean design and real-world impact.</p>
+    <div class="hero-cta">
+      <a href="mailto:sruthidivakarla2007@gmail.com" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Get in touch
+      </a>
+      <a href="https://github.com/SruthiD-05" target="_blank" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/sruthi-divakarla-206b81332" target="_blank" class="btn-secondary">LinkedIn</a>
+    </div>
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="num">8.81</span>
+        <span class="label">CGPA</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">5</span>
+        <span class="label">Internships</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">4+</span>
+        <span class="label">Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">40+</span>
+        <span class="label">LeetCode</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-in">Career</p>
+  <h2 class="section-title fade-in">Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-period">June 2026 – Present</div>
+      <div class="exp-content">
+        <h3>Prompt Engineering Intern</h3>
+        <div class="company">Future Interns</div>
+        <p>Designing and optimizing prompts for AI language models, improving response accuracy and output quality for real-world use cases.</p>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Mar – Apr 2026</div>
+      <div class="exp-content">
+        <h3>Frontend Development Intern</h3>
+        <div class="company">Saiket Systems</div>
+        <p>Built reusable ReactJS components, improved application performance, and contributed to UI development and code quality.</p>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Feb – May 2026</div>
+      <div class="exp-content">
+        <h3>Java & C++ Programming Intern</h3>
+        <div class="company">CodeAlpha</div>
+        <p>Built Java applications using OOP concepts and implemented C++ data structures, algorithms, and memory-efficient system-level programs.</p>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Feb – Apr 2026</div>
+      <div class="exp-content">
+        <h3>Web Development Intern</h3>
+        <div class="company">Cognifyz Technologies · CodSoft Technologies</div>
+        <p>Built responsive web interfaces, landing pages, and portfolio websites with emphasis on UI layout, usability, and cross-device design.</p>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-period">Jan – Feb 2026</div>
+      <div class="exp-content">
+        <h3>Full Stack & UI/UX Intern</h3>
+        <div class="company">Future Interns · Skill Craft India</div>
+        <p>Developed responsive full-stack web applications with backend integration and CRUD operations. Designed user-centric interfaces for client-facing applications.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-    <h2>Projects</h2>
-    <ul>
-        <li>Hospital Management System</li>
-        <li>Supermarket Billing System</li>
-        <li>Student Marks Management System</li>
-        <li>Playlist Application</li>
-        <li>FlashPop Web Project</li>
-    </ul>
-</section>
-    <section>
-    <h2>Skills</h2>
-    <ul>
-        <li><b>Cloud Technologies:</b> Cloud Computing Fundamentals</li>
-        <li><b>Web Technologies:</b> HTML, CSS, JavaScript, ReactJS</li>
-        <li><b>Programming Languages:</b> Python, Java, C++, C</li>
-        <li><b>Databases:</b> SQL, MySQL</li>
-        <li><b>Tools:</b> Git, GitHub, VS Code</li>
-    </ul>
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-in">Work</p>
+  <h2 class="section-title fade-in">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-icon" style="background:#E6F1FB;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+      </div>
+      <h3>NextVaultAI – File Upload System</h3>
+      <p>Cloud-based file uploading interface deployed on AWS Elastic Beanstalk, enabling scalable file management with a responsive front-end and seamless cloud integration.</p>
+      <div class="project-tags">
+        <span class="project-tag">AWS Elastic Beanstalk</span>
+        <span class="project-tag">ReactJS</span>
+        <span class="project-tag">Cloud</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-icon" style="background:#EEEDFE;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      </div>
+      <h3>Sorting Algorithms Visualizer</h3>
+      <p>Interactive step-by-step visualizer for 6+ sorting algorithms including Bubble, Merge, and Quick Sort, with real-time animation of comparisons and swaps.</p>
+      <div class="project-tags">
+        <span class="project-tag">HTML</span>
+        <span class="project-tag">CSS</span>
+        <span class="project-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-icon" style="background:#E1F5EE;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"/><path d="M12 3v6"/></svg>
+      </div>
+      <h3>Hospital Management System</h3>
+      <p>Full-stack system managing patient records, doctor details, and appointment scheduling with complete CRUD operations using Python and Java with MySQL.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Java</span>
+        <span class="project-tag">MySQL</span>
+      </div>
+    </div>
+    <div class="project-card fade-in">
+      <div class="project-icon" style="background:#FAEEDA;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <h3>Supermarket Billing & Inventory</h3>
+      <p>Billing and inventory management system with product record management, real-time stock updates, and automated invoice generation with full CRUD functionality.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">CRUD</span>
+      </div>
+    </div>
+  </div>
 </section>
 
+<div class="section-divider"></div>
 
-<section>
-    <h2>Contact</h2>
-    <p>Email: sruthidivakarla2007@gmail.com</p>
-    <p>GitHub: https://github.com/SruthiD-05</p>
-    <p>LinkedIn: https://www.linkedin.com/in/sruthi-divakarla-206b81332</p>
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label fade-in">Toolkit</p>
+  <h2 class="section-title fade-in">Skills</h2>
+  <div class="skills-container">
+    <div class="skill-block fade-in">
+      <div class="sk-label">Languages</div>
+      <div class="sk-items">Java · Python · C++ · C · JavaScript</div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="sk-label">Web Technologies</div>
+      <div class="sk-items">HTML · CSS · ReactJS</div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="sk-label">Databases</div>
+      <div class="sk-items">SQL · MySQL</div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="sk-label">Cloud & DevOps</div>
+      <div class="sk-items">AWS Elastic Beanstalk · Git · GitHub</div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="sk-label">Concepts</div>
+      <div class="sk-items">OOP · Data Structures · Algorithms</div>
+    </div>
+    <div class="skill-block fade-in">
+      <div class="sk-label">Tools</div>
+      <div class="sk-items">VS Code · LeetCode (40+) · HackerRank</div>
+    </div>
+  </div>
+
+  <br><br>
+  <p class="section-label fade-in">Credentials</p>
+  <h2 class="section-title fade-in" style="margin-bottom: 1.5rem;">Certifications</h2>
+  <div class="cert-list">
+    <div class="cert-item fade-in">Java — NPTEL <span class="cert-grade">90%</span></div>
+    <div class="cert-item fade-in">C++ — BDPS <span class="cert-grade">A Grade</span></div>
+    <div class="cert-item fade-in">DBMS — NPTEL <span class="cert-grade">57%</span></div>
+    <div class="cert-item fade-in">Algorithms — NPTEL <span class="cert-grade">50%</span></div>
+    <div class="cert-item fade-in">Full Stack, Python, C, MS Office — Skill India</div>
+    <div class="cert-item fade-in">AWS Cloud — Skill India</div>
+    <div class="cert-item fade-in">Django — Skill India</div>
+  </div>
 </section>
 
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label fade-in">Let's connect</p>
+  <h2 class="section-title fade-in">Contact</h2>
+  <div class="contact-block fade-in">
+    <div class="contact-card">
+      <h3>Open to new opportunities</h3>
+      <p>Whether it's an internship, full-time role, or collaboration — feel free to reach out.</p>
+      <a class="contact-link" href="mailto:sruthidivakarla2007@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        sruthidivakarla2007@gmail.com
+      </a>
+      <a class="contact-link" href="tel:+919573196999">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.6a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91 95731 96999
+      </a>
+      <a class="contact-link" href="https://github.com/SruthiD-05" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        github.com/SruthiD-05
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/sruthi-divakarla-206b81332" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/sruthi-divakarla
+      </a>
+      <a class="contact-link" href="https://sruthid-05.github.io" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        sruthid-05.github.io
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sruthi Divakarla · Chennai, TN · Built with care</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
-
-
